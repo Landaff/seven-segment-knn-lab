@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七段数码管 · K 近邻分类实验</title>
+<style>
+:root{font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:#f2f2ef;color:#1c2434}
+*{box-sizing:border-box} body{margin:0} main{max-width:1100px;margin:auto;padding:25px}
+header{background:#252e4b;color:white;padding:22px 28px;border-radius:15px;margin-bottom:16px}
+h1,h2,p{margin:0 0 .5em} h1{font-size:clamp(24px,5vw,39px)} h2{font-size:21px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px} section{background:white;border:1px solid #d9dbe2;padding:18px;border-radius:12px;min-width:0}
+.matrix{margin-top:15px;overflow:auto} table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:4px 7px;text-align:right;border-bottom:1px solid #e3e5eb} th:first-child,td:first-child{text-align:left}
+thead{background:#eeeff7} .selected{background:#e7f0ec;font-weight:700}
+label{display:inline-block;margin:8px 5px 8px 0} select{font:inherit;padding:4px;max-width:100%}
+.digits{display:flex;gap:16px;align-items:flex-start;margin-top:8px}.segments{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;flex:1}
+.seg{border-radius:5px;text-align:center;color:#292e40;background:#e9eaf0;padding:6px 2px;font-size:12px}
+.lit{background:#3e4e8b;color:white}.result{font-weight:750;color:#334381}
+.note{color:#43506a;font-size:14px}.cm th,.cm td{text-align:center;min-width:31px} .diag{background:#dfe9fd}
+@media(max-width:740px){main{padding:12px}.grid{grid-template-columns:1fr}.cm{min-width:430px}}
+</style>
+<main>
+ <header><h1>七段数码管的 K 近邻分类</h1><p>从七段亮度识别 0–9。浏览器现场计算，使用可复现的模拟读数。</p></header>
+ <div class="grid">
+  <section><h2>验证集选 K</h2><p class="note" id="split"></p><table id="validation"></table></section>
+  <section><h2>查看测试样本和投票</h2>
+  <label>噪声 <select id="noise"><option value="standard">标准测试</option><option value="high">高噪声测试</option></select></label>
+  <label>样本 <select id="sample"></select></label>
+  <label>K <select id="k"></select></label>
+  <p id="prediction" class="result" aria-live="polite"></p>
+  <div id="segments" class="segments"></div>
+  <p id="votes"></p><p class="note" id="nearest"></p></section>
+ </div>
+ <section class="matrix"><h2>留出测试结果</h2><p class="note" id="metrics"></p><table class="cm" id="matrix"></table></section>
+</main>
+<script src="knn.js"></script>
+<script src="view.js"></script>
+</html>
